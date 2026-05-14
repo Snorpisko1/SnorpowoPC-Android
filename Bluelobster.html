@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlueLobster</title>
+    <link rel="stylesheet" href="styl.css">
+    <link rel="icon" href="BlueLobster.png">
+</head>
+<body>
+    <main>
+        <video autoplay loop playsinline controls>
+            <source src="bruv.mp4" type="video/mp4">
+        </video>
+    </main>
+<script>
+  const video = document.querySelector('video');
+  const playWithSound = () => {
+    if (video) {
+      video.muted = false; 
+      video.play().then(() => {
+        console.log("Dźwięk odblokowany!");
+        window.removeEventListener('click', playWithSound);
+        window.removeEventListener('touchstart', playWithSound);
+      }).catch(error => {
+        console.log("Nadal blokuje: ", error);
+      });
+    }
+  };
+  window.addEventListener('click', playWithSound);
+  window.addEventListener('touchstart', playWithSound);
+</script>
+</body>
+</html>
